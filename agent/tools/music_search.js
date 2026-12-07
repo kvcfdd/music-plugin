@@ -7,8 +7,8 @@ const DEFAULT_LIMIT = 5
 const MAX_LIMIT = 10
 
 export default {
-  name: "music_plugin_search",
-  description: "搜索 music.txqq.pro 的歌曲，返回带序号的候选列表；需要播放时调用 music_plugin_play(index=N)。",
+  name: "music_search",
+  description: "搜索 music.txqq.pro 的歌曲，返回带序号的候选列表；需要播放时调用 music_play(index=N)。",
   parameters: {
     type: "object",
     properties: {
@@ -37,7 +37,7 @@ export default {
       if (!songs.length) return { text: `没有找到「${keyword}」，可以换个关键词或音源试试。` }
 
       setSearch(event, songs, keyword, source, null)
-      return { text: formatSongList(songs, keyword, source, null, "使用 music_plugin_play(index=N) 播放；format 可选 card/record/file/text。") }
+      return { text: formatSongList(songs, keyword, source, null, "使用 music_play(index=N) 播放；format 可选 card/record/file/text。") }
     } catch (err) {
       logger.warn(`[music] 工具搜索「${keyword}」失败：${err.message}`)
       return { text: `搜索失败：${err.message}` }
